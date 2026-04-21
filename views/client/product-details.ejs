@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Szczegóły Produktu</title></head>
+<body>
+    <a href="/client/dashboard">← Powrót do listy</a>
+    <hr>
+    
+    <h1><%= product.name %></h1>
+    <p>Sprzedawca: <strong><%= product.sellerId.username %></strong></p>
+    <p>Cena: <span style="font-size: 24px; color: green;"><%= product.price %> zł</span></p>
+    <p>Opis: <%= product.description %></p>
+    
+    <button style="padding: 15px; background: orange;">DODAJ DO KOSZYKA</button>
+    
+    <hr>
+    <h3>Opinie klientów:</h3>
+    <% if (product.reviews.length === 0) { %>
+        <p>Ten produkt nie ma jeszcze opinii. Bądź pierwszy!</p>
+    <% } %>
+
+    <% product.reviews.forEach(review => { %>
+        <div style="border-bottom: 1px solid #ddd; padding: 10px;">
+            <strong><%= review.username %></strong> 
+            <span>Ocena: <%= "★".repeat(review.rating) %><%= "☆".repeat(5-review.rating) %></span>
+            <p><%= review.comment %></p>
+        </div>
+    <% }) %>
+
+    <hr>
+    <h4>Dodaj swoją opinię:</h4>
+    <form action="/client/product/<%= product._id %>/review" method="POST">
+        <label>Twoja ocena (1-5 gwiazdek):</label><br>
+        <select name="rating">
+            <option value="5">5 - Rewelacja</option>
+            <option value="4">4 - Dobry</option>
+            <option value="3">3 - Przeciętny</option>
+            <option value="2">2 - Słaby</option>
+            <option value="1">1 - Tragedia</option>
+        </select><br><br>
+        
+        <label>Komentarz:</label><br>
+        <textarea name="comment" placeholder="Co sądzisz o produkcie?"></textarea><br><br>
+        
+        <button type="submit">Wyślij opinię</button>
+    </form>
+</body>
+</html>

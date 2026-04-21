@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Twój Koszyk</title></head>
+<body>
+    <h1>Twój Koszyk</h1>
+    <a href="/client/dashboard">Wróć do sklepu</a>
+    <hr>
+
+    <% if (cart.length === 0) { %>
+        <p>Koszyk jest pusty.</p>
+    <% } else { %>
+        <% cart.forEach(item => { %>
+            <div style="border-bottom: 1px solid #ccc; padding: 10px;">
+                <strong><%= item.name %></strong> - <%= item.price %> zł
+                <form action="/client/cart/remove/<%= item._id %>" method="POST" style="display:inline;">
+                    <button type="submit">Usuń</button>
+                </form>
+            </div>
+        <% }) %>
+        <br>
+        <button style="padding: 10px 20px; background: orange;">ZŁÓŻ ZAMÓWIENIE</button>
+    <% } %>
+</body>
+</html>

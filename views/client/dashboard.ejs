@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Sklep - Portal Aukcyjny</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+        .nav-bar { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .price { font-size: 1.2em; color: #2c3e50; font-weight: bold; margin: 10px 0; }
+        .btn-cart { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-cart:hover { background: #219150; }
+        .details-link { display: block; margin-bottom: 10px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <h1>Witaj, <%= username %>!</h1>
+        <a href="/client/cart" style="text-decoration: none; font-size: 1.1em;">🛒 Przejdź do koszyka</a> | 
+        <a href="/logout" style="color: red;">Wyloguj się</a>
+    </div>
+
+    <h3>Wszystkie produkty na sprzedaż:</h3>
+    
+    <div class="product-list">
+        <% if (products.length === 0) { %>
+            <p>Obecnie nie ma żadnych produktów w sprzedaży.</p>
+        <% } %>
+
+        <% products.forEach(p => { %>
+            <div class="product-card">
+                <h2><%= p.name %></h2>
+                <p class="price"><%= p.price %> zł</p>
+                
+                <a href="/client/product/<%= p._id %>" class="details-link">Zobacz szczegóły i opinie</a>
+
+                <form action="/client/cart/add/<%= p._id %>" method="POST">
+                    <button type="submit" class="btn-cart">Dodaj do koszyka</button>
+                </form>
+            </div>
+        <% }) %>
+    </div>
+
+</body>
+</html>

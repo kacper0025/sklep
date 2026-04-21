@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Panel Sprzedawcy</title></head>
+<body>
+    <h1>Panel Sprzedawcy</h1>
+    <a href="/logout">Wyloguj</a>
+    <hr>
+    <h3>Dodaj nowy produkt:</h3>
+    <form action="/seller/add" method="POST">
+        <input type="text" name="name" placeholder="Nazwa" required>
+        <input type="number" name="price" placeholder="Cena" required>
+        <textarea name="description" placeholder="Opis"></textarea>
+        <button type="submit">Dodaj produkt</button>
+    </form>
+    <hr>
+    <h3>Twoje oferty:</h3>
+    <% products.forEach(p => { %>
+        <div>
+            <strong><%= p.name %></strong> - <%= p.price %> zł
+            <form action="/seller/delete/<%= p._id %>" method="POST" style="display:inline;">
+                <button type="submit">Usuń</button>
+            </form>
+        </div>
+    <% }) %>
+</body>
+</html>

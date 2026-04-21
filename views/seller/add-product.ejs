@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dodaj Produkt</title></head>
+<body>
+    <h1>Wystaw nowy przedmiot</h1>
+    <a href="/seller/dashboard">Powrót do panelu</a>
+    <hr>
+    <form action="/seller/add" method="POST">
+        <label>Nazwa przedmiotu:</label><br>
+        <input type="text" name="name" required><br><br>
+        
+        <label>Cena (zł):</label><br>
+        <input type="number" name="price" step="0.01" required><br><br>
+        
+        <label>Kategoria:</label><br>
+        <select name="category">
+            <option value="Elektronika">Elektronika</option>
+            <option value="Dom">Dom</option>
+            <option value="Moda">Moda</option>
+        </select><br><br>
+        
+        <label>Opis:</label><br>
+        <textarea name="description" rows="5" cols="30"></textarea><br><br>
+        
+        <button type="submit" style="background: green; color: white; padding: 10px;">WYSTAW NA AUKCJĘ</button>
+    </form>
+</body>
+</html>

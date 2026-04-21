@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Rejestracja - Portal</title></head>
+<body>
+    <h2>Załóż konto</h2>
+    <form action="/register" method="POST">
+        <input type="text" name="username" placeholder="Login" required><br>
+        <input type="password" name="password" placeholder="Hasło" required><br>
+        <label>Wybierz rolę:</label>
+        <select name="role">
+            <option value="klient">Klient (Kupuję)</option>
+            <option value="sprzedawca">Sprzedawca (Wystawiam)</option>
+        </select><br><br>
+        <button type="submit">Zarejestruj</button>
+    </form>
+    <a href="/login">Masz konto? Zaloguj się</a>
+</body>
+</html>
